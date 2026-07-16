@@ -198,8 +198,9 @@
   /* ===== Period selector modal ===== */
   #periodModal{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;}
   #periodModal.open{display:flex;}
-  .pmodal-card{background:#fff;border-radius:20px;padding:22px 18px;width:320px;max-width:100%;box-shadow:0 24px 56px rgba(0,0,0,.28);}
-  .pmodal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+  .pmodal-card{background:#fff;border-radius:20px;padding:22px 18px;width:320px;max-width:100%;box-shadow:0 24px 56px rgba(0,0,0,.28);display:flex;flex-direction:column;max-height:calc(100vh - 40px);}
+  .pmodal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex:0 0 auto;}
+  #periodOptions{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;margin:-4px -4px -4px 0;padding:4px 4px 4px 0;}
   .pmodal-title{font-family:'Poppins',sans-serif;font-size:15.5px;font-weight:700;color:#0e7c9b;}
   .pmodal-close{background:none;border:none;font-size:26px;cursor:pointer;color:#bbb;line-height:1;padding:0 4px;font-family:sans-serif;transition:color .12s;}
   .pmodal-close:hover{color:#555;}
@@ -326,6 +327,46 @@
   .legend .it{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;color:var(--ink-soft);}
   .legend .it svg{width:22px;height:22px;}
 
+  /* ----- alternância Tabela / Calendário ----- */
+  .viewtabs{display:flex;gap:8px;justify-content:center;margin:0 auto 20px;width:max-content;max-width:100%;
+    background:rgba(255,255,255,.82);padding:6px;border-radius:999px;box-shadow:var(--shadow-sm);}
+  .viewtab{font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;color:var(--ink-soft);
+    border:none;background:transparent;padding:9px 22px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s;}
+  .viewtab.active{background:linear-gradient(100deg,var(--aqua),var(--aqua-deep));color:#fff;box-shadow:var(--shadow-sm);}
+  /* mostra tabela ou calendário conforme o modo do body */
+  body:not(.calview) #calWrap{display:none;}
+  body.calview #tablesWrap{display:none;}
+  /* scroll discreto da lista de janelas quando excede o pôster (só na tela) */
+  #tablesWrap::-webkit-scrollbar{width:8px;}
+  #tablesWrap::-webkit-scrollbar-thumb{background:rgba(14,124,155,.35);border-radius:8px;}
+  #tablesWrap{scrollbar-width:thin;scrollbar-color:rgba(14,124,155,.35) transparent;}
+
+  /* ----- calendário mensal ----- */
+  .calmonths{display:flex;gap:24px;justify-content:center;align-items:flex-start;flex-wrap:wrap;}
+  .calmonth{background:rgba(255,255,255,.73);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    border-radius:22px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.6);overflow:hidden;flex:0 0 452px;}
+  .calmonth .calcap{background:linear-gradient(100deg,#2ab0cf,#0e7c9b);color:#fff;padding:14px 20px;
+    font-size:17px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;text-align:center;}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:14px;}
+  .caldow{text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+    color:var(--ink-soft);padding:4px 0;}
+  .calcell{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border-radius:10px;font-size:15px;font-weight:600;position:relative;}
+  .calcell.empty{background:transparent;}
+  .calcell.free{background:rgba(43,179,154,.20);color:#0f6b5a;border:1.5px solid rgba(43,179,154,.45);}
+  /* dia bloqueado: alto contraste para leitura fácil (público mais velho) */
+  .calcell.occ{background:#b3261e;color:#fff;font-weight:800;border:1.5px solid #8f1d17;}
+  .calcell.occ::after{content:'✕';position:absolute;bottom:2px;font-size:9px;line-height:1;opacity:.9;}
+  .calcell.neutral{background:rgba(150,135,110,.10);color:var(--ink-soft);}
+  .calcell .hol{position:absolute;top:3px;right:4px;font-size:9px;line-height:1;color:#ffd9a0;}
+  .calcell.free .hol{color:var(--sand-deep);}
+  .calcell.today{outline:2px solid var(--aqua);outline-offset:-2px;}
+  .callegend{display:flex;gap:22px;justify-content:center;align-items:center;margin:18px auto 0;width:max-content;max-width:100%;}
+  .callegend .it{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ink-soft);}
+  .callegend .sw{width:18px;height:18px;border-radius:5px;flex:0 0 auto;}
+  .callegend .sw.free{background:rgba(43,179,154,.5);border:1.5px solid rgba(43,179,154,.7);}
+  .callegend .sw.occ{background:#b3261e;border:1.5px solid #8f1d17;}
+
   /* tables layout */
   .grid{display:flex;gap:24px;align-items:flex-start;}
   .col{display:flex;flex-direction:column;gap:24px;}
@@ -356,6 +397,9 @@
   .row .c2 .st{font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.3px;}
   .row.off{background:rgba(90,80,60,.06);}
   .row.off .c1{color:#6f8389;}
+  /* janela forçada a indisponível por uma flexível sobreposta */
+  .lockmark{font-size:12px;line-height:1;margin-left:2px;opacity:.75;cursor:help;}
+  body.editing .row.forced{outline:1.5px dashed rgba(224,168,92,.6);outline-offset:-3px;}
   .row.off .c2 .st{color:#7e9298;}
   .tag-off{color:#8aa0a8 !important;background:#eef3f5 !important;}
   .tag{
@@ -387,9 +431,9 @@
     background:linear-gradient(110deg,#0e7c9b,#23a3c4);color:#fff;overflow:hidden;
     display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:18px;}
   .footer .wave{position:absolute;top:-1px;left:0;width:100%;height:30px;}
-  .footer .inner{display:flex;align-items:center;justify-content:center;gap:22px;padding:0 40px;}
+  .footer .inner{display:flex;align-items:center;justify-content:flex-end;gap:22px;padding:0 48px;}
   .wapp{width:56px;height:56px;flex:0 0 auto;}
-  .footer .ftxt{line-height:1.12;}
+  .footer .ftxt{line-height:1.12;text-align:right;}
   .footer .ftxt .ph{font-size:30px;font-weight:800;letter-spacing:.5px;margin-bottom:1px;}
   .footer .ftxt .big{font-size:20px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;}
   .footer .ftxt .sm{font-size:14px;font-weight:500;font-style:italic;opacity:.92;margin-top:2px;}
@@ -478,6 +522,12 @@
         <div class="dt" id="periodLabel">08 de Junho a 31 de Julho / 2026</div><svg id="periodChevron" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;flex-shrink:0;margin-left:6px"><path d="M6 9l6 6 6-6"/></svg>
       </div>
 
+      <div class="viewtabs" role="tablist">
+        <button class="viewtab active" id="tabTables" role="tab" aria-selected="true">Janelas</button>
+        <button class="viewtab" id="tabCalendar" role="tab" aria-selected="false">Calendário</button>
+      </div>
+
+      <div id="tablesWrap">
       <div class="legend">
         <div class="it"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#2bb39a"></circle><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Disponível</div>
         <div class="it"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#e0e9ec"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#9bb3bb" stroke-width="2.4" stroke-linecap="round"></path></svg>Indisponível</div>
@@ -493,6 +543,15 @@
           </div>
         </div>
         <div class="col right" id="colRight"></div>
+      </div>
+      </div>
+
+      <div id="calWrap">
+        <div class="calmonths" id="calMonths"></div>
+        <div class="callegend">
+          <div class="it"><span class="sw free"></span>Disponível</div>
+          <div class="it"><span class="sw occ"></span>Ocupado</div>
+        </div>
       </div>
     </div>
 
@@ -745,7 +804,6 @@
       _ensurePeriodsThrough(Math.max(2030,_now.getFullYear()+3));
     })();
 
-    const STORE_PERIOD='tayaya_flat37_period_v1';
     // Início [ano, mês 0-based] de cada período. Os 11 curados são mapeados por
     // key; os gerados já carregam startY/startMonth.
     const _CURATED_START={
@@ -770,8 +828,10 @@
       var first=_periodStart(PERIODS[0]);
       return n<new Date(first[0],first[1],1)?0:PERIODS.length-1;
     }
-    let currentPeriodIdx=parseInt(localStorage.getItem(STORE_PERIOD)??String(_getDefaultPeriodIdx()),10);
-    if(currentPeriodIdx<0||currentPeriodIdx>=PERIODS.length)currentPeriodIdx=_getDefaultPeriodIdx();
+    // Ao carregar a página, começa sempre no período do mês vigente (não no
+    // último escolhido). A troca manual durante a sessão ainda é persistida,
+    // mas não sobrevive a um novo carregamento.
+    let currentPeriodIdx=_getDefaultPeriodIdx();
     let segQui=PERIODS[currentPeriodIdx].segQui;
     let quiDom=PERIODS[currentPeriodIdx].quiDom;
     let sexDom=PERIODS[currentPeriodIdx].sexDom;
@@ -857,10 +917,11 @@
     let overrides=loadOverrides();
     let custom=loadCustom();
 
-    function rowMarkup(key, d, tag, off){
-      return `<div class="row${off?' off':''}" data-key="${key}" role="button" tabindex="0" aria-label="${d}: ${off?'Indisponível':'Disponível'}. Toque para alternar.">
+    function rowMarkup(key, d, tag, off, forced){
+      const lockNote=forced?' <span class="lockmark" title="Indisponível por uma janela flexível sobreposta">🔒</span>':'';
+      return `<div class="row${off?' off':''}${forced?' forced':''}" data-key="${key}" role="button" tabindex="0" aria-label="${d}: ${off?'Indisponível':'Disponível'}${forced?' (por janela flexível sobreposta)':''}. Toque para alternar.">
         <div class="c1">${d}</div>
-        <div class="c2">${off?xic:chk}<span class="st">${off?'Indisponível':'Disponível'}</span>${tag?`<span class="tag${off?' tag-off':''}">★ ${tag}</span>`:''}</div>
+        <div class="c2">${off?xic:chk}<span class="st">${off?'Indisponível':'Disponível'}</span>${tag?`<span class="tag${off?' tag-off':''}">★ ${tag}</span>`:''}${lockNote}</div>
       </div>`;
     }
     // Converte o label de uma janela fixa ("08 a 11/06" | "29/06 a 02/07") no
@@ -884,17 +945,19 @@
       const items=[];
       data.forEach((item,i)=>{
         const [d,tag,avail]=item;
-        items.push({key:tid+':'+i,label:d,tag:tag||null,base:avail===false,isCustom:false,col:tid,ts:_labelStartTs(d)});
+        items.push({key:tid+':'+i,label:d,tag:tag||null,base:avail===false,isCustom:false,col:tid,ts:_labelStartTs(d),nights:_fixedNights(d,tid)});
       });
       custom.filter(c=>c.col===tid).forEach(c=>{
-        items.push({key:'cust:'+c.id,label:c.label,tag:c.tag||null,base:c.off===true,isCustom:true,col:tid,ts:new Date(c.ini+'T00:00:00').getTime()});
+        items.push({key:'cust:'+c.id,label:c.label,tag:c.tag||null,base:c.off===true,isCustom:true,col:tid,ts:new Date(c.ini+'T00:00:00').getTime(),nights:_customNights(c)});
       });
       items.sort((a,b)=>a.ts-b.ts);
       let rows='';
       items.forEach(it=>{
-        rowIndex[it.key]={label:it.label,tag:it.tag,base:it.base,isCustom:it.isCustom,col:it.col};
-        const off=(it.key in overrides)?overrides[it.key]:it.base;
-        rows+=rowMarkup(it.key,it.label,it.tag,off);
+        const ownOff=(it.key in overrides)?overrides[it.key]:it.base;
+        const forced=_isForcedOff(it.key,it.nights);
+        const off=ownOff||forced;
+        rowIndex[it.key]={label:it.label,tag:it.tag,base:it.base,isCustom:it.isCustom,col:it.col,nights:it.nights,forced:forced};
+        rows+=rowMarkup(it.key,it.label,it.tag,off,forced);
       });
       return rows;
     }
@@ -905,6 +968,100 @@
         ${columnRows(tid,data)}
       </div>`;
     }
+
+    // ===== Calendário de ocupação (derivado das janelas) =====
+    // Noites por padrão de cada coluna de estadia.
+    const _COL_NIGHTS={seg:3,qui:3,sex:2};
+    // Data de entrada (Date) de uma janela fixa a partir do seu label.
+    function _labelStartDate(label){
+      const m=label.match(/^(\d{1,2})(?:\/(\d{1,2}))?\s+a\s+\d{1,2}\/(\d{1,2})$/);
+      if(!m)return null;
+      const day=+m[1], mon=m[2]?+m[2]:+m[3];
+      const st=_periodStart(PERIODS[currentPeriodIdx]);
+      let y=st[0]; if((mon-1)<st[1])y++;
+      return new Date(y,mon-1,day);
+    }
+    // Noites (Set de isoDay) ocupadas por uma janela fixa de coluna tid.
+    function _fixedNights(label,tid){
+      const s=_labelStartDate(label), out=new Set();
+      if(!s)return out;
+      for(let k=0;k<_COL_NIGHTS[tid];k++)out.add(_isoDay(_addDays(s,k)));
+      return out;
+    }
+    // Noites (Set de isoDay) de uma janela flexível (ini→fim, fim é checkout).
+    function _customNights(c){
+      const s=new Date(c.ini+'T00:00:00'), e=new Date(c.fim+'T00:00:00'), out=new Set();
+      for(let d=new Date(s); d<e; d=_addDays(d,1))out.add(_isoDay(d));
+      return out;
+    }
+    // ===== Propagação de indisponibilidade por sobreposição =====
+    // Regra de negócio: uma janela FLEXÍVEL indisponível força as janelas que
+    // compartilham qualquer noite com ela a aparecerem indisponíveis. É
+    // derivado em tempo real (não grava sobre overrides/dados curados): remover
+    // ou reabilitar a flexível reverte automaticamente. Só flexíveis propagam,
+    // então não há cascata (fixas nunca forçam) — cálculo em uma passada.
+    // Cacheado por render para evitar recomputar a cada linha.
+    let _forcedNights=null;
+    function _computeForcedNights(){
+      const set=new Set();
+      custom.forEach(c=>{
+        const key='cust:'+c.id;
+        const off=(key in overrides)?overrides[key]:(c.off===true);
+        if(off)_customNights(c).forEach(n=>set.add(n));
+      });
+      return set;
+    }
+    function _forcedSet(){
+      if(!_forcedNights)_forcedNights=_computeForcedNights();
+      return _forcedNights;
+    }
+    // Uma janela (fixa ou flexível) está "forçada" a indisponível se compartilha
+    // noite com o conjunto bloqueado por flexíveis — exceto a própria flexível
+    // que originou o bloqueio (senão ela se auto-marcaria de forma redundante).
+    function _isForcedOff(key, nightsSet){
+      if(String(key).indexOf('cust:')===0)return false; // custom carrega o próprio off
+      const forced=_forcedSet();
+      for(const n of nightsSet)if(forced.has(n))return true;
+      return false;
+    }
+    // Status efetivo de uma janela: seu próprio off OU forçado por overlap.
+    function effectiveOff(key, ownOff, nightsSet){
+      return ownOff || _isForcedOff(key, nightsSet);
+    }
+    // Deriva a ocupação por noite do período atual a partir das janelas
+    // (fixas + flexíveis) e dos overrides. Regra combinada: uma noite fica
+    // OCUPADA se QUALQUER janela que a cobre estiver indisponível. A noite de
+    // domingo não é coberta por nenhuma janela → permanece livre/neutra.
+    // Retorna um mapa isoDay(yyyy-mm-dd) -> {off:bool, tag:string|null}.
+    function deriveOccupancy(){
+      const nights={};
+      const mark=(iso,off,tag)=>{
+        if(!nights[iso])nights[iso]={off:false,tag:null};
+        if(off)nights[iso].off=true;
+        if(tag&&!nights[iso].tag)nights[iso].tag=tag;
+      };
+      const p=PERIODS[currentPeriodIdx];
+      [['seg',p.segQui],['qui',p.quiDom],['sex',p.sexDom]].forEach(([tid,data])=>{
+        data.forEach((item,i)=>{
+          const start=_labelStartDate(item[0]); if(!start)return;
+          const key=tid+':'+i;
+          const off=(key in overrides)?overrides[key]:(item[2]===false);
+          const tag=item[1]||null;
+          for(let k=0;k<_COL_NIGHTS[tid];k++){
+            mark(_isoDay(_addDays(start,k)),off,tag);
+          }
+        });
+      });
+      custom.forEach(c=>{
+        const key='cust:'+c.id;
+        const off=(key in overrides)?overrides[key]:(c.off===true);
+        const s=new Date(c.ini+'T00:00:00'), e=new Date(c.fim+'T00:00:00');
+        for(let d=new Date(s); d<e; d=_addDays(d,1)){
+          mark(_isoDay(d),off,c.tag||null);
+        }
+      });
+      return nights;
+    }
     function _bindRow(row){
       row.addEventListener('click',function(){if(document.body.classList.contains('editing'))toggle(row);});
       row.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&document.body.classList.contains('editing')){e.preventDefault();toggle(row);}});
@@ -913,6 +1070,7 @@
     // de período). Preserva o bloco .features da coluna esquerda.
     function renderTables(){
       rowIndex={};
+      _forcedNights=null; // recomputa a propagação a cada render
       const left=document.getElementById('colLeft');
       const feat=left.querySelector('.features');
       left.innerHTML='';
@@ -922,56 +1080,77 @@
       document.getElementById('periodLabel').textContent=PERIODS[currentPeriodIdx].label;
       document.querySelectorAll('.row[data-key]').forEach(_bindRow);
       _refreshEditControls();
-      _checkOverflow();
+      _fitTablesScroll();
+      renderCalendar();
     }
-    // O pôster tem altura fixa (1536px) e recorta o excesso. Se as janelas
-    // (fixas + flexíveis) ultrapassarem o espaço útil, avisa o admin para que
-    // a imagem exportada não perca linhas silenciosamente.
-    function _checkOverflow(){
-      var warn=document.getElementById('overflowWarn');
-      try{
-        var flyer=document.querySelector('.flyer');
-        var body=document.querySelector('.body');
-        if(!flyer||!body){return;}
-        var footer=document.querySelector('.footer');
-        var bodyTop=body.offsetTop;
-        var footTop=footer?footer.offsetTop:1536-142;
-        var avail=footTop-bodyTop;
-        var used=body.scrollHeight;
-        var over=used>avail+2;
-        if(over&&!warn){
-          warn=document.createElement('div');
-          warn.id='overflowWarn';
-          warn.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:120;background:#7c2d12;color:#ffedd5;font:600 13px/1.4 Poppins,sans-serif;padding:9px 16px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:92vw;text-align:center;';
-          document.body.appendChild(warn);
+    // Monta a grade do calendário para os 2 meses do período, a partir da
+    // ocupação derivada das janelas. Somente leitura (o admin edita nas tabelas).
+    const _DOW_PT=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+    function renderCalendar(){
+      const host=document.getElementById('calMonths');
+      if(!host)return;
+      const occ=deriveOccupancy();
+      const st=_periodStart(PERIODS[currentPeriodIdx]);
+      const today=_isoDay(new Date());
+      let html='';
+      for(let k=0;k<2;k++){                       // bimestre = 2 meses
+        let y=st[0], mo=st[1]+k;
+        if(mo>11){mo-=12;y++;}
+        const first=new Date(y,mo,1);
+        const lead=first.getDay();                // domingos antes do dia 1
+        const dim=_daysInMonth(y,mo);
+        let cells='';
+        _DOW_PT.forEach(d=>{cells+=`<div class="caldow">${d}</div>`;});
+        for(let i=0;i<lead;i++)cells+='<div class="calcell empty"></div>';
+        for(let d=1;d<=dim;d++){
+          const iso=_isoDay(new Date(y,mo,d));
+          const info=occ[iso];
+          let cls='neutral';                       // não coberto por janela (ex.: domingo)
+          if(info){cls=info.off?'occ':'free';}
+          if(iso===today)cls+=' today';
+          const hol=info&&info.tag?`<span class="hol" title="${info.tag}">★</span>`:'';
+          cells+=`<div class="calcell ${cls}">${d}${hol}</div>`;
         }
-        if(over){
-          warn.textContent='⚠ As janelas excedem o espaço do pôster — as últimas linhas serão cortadas na imagem. Remova algumas janelas ou divida entre tabelas.';
-          warn.style.display='block';
-        }else if(warn){
-          warn.style.display='none';
+        html+=`<div class="calmonth"><div class="calcap">${_MONTHS_PT[mo]} ${y}</div><div class="calgrid">${cells}</div></div>`;
+      }
+      host.innerHTML=html;
+    }
+    // O pôster tem altura fixa (1536px). Em vez de cortar as janelas
+    // silenciosamente, a lista de janelas rola na tela: limitamos a altura da
+    // área de tabelas até o topo do rodapé e deixamos o excesso rolável.
+    // (A imagem exportada continua sendo o pôster de tamanho fixo; para a visão
+    // completa e compacta de um período cheio, use a aba Calendário.)
+    function _fitTablesScroll(){
+      try{
+        var wrap=document.getElementById('tablesWrap');
+        var footer=document.querySelector('.footer');
+        if(!wrap||!footer)return;
+        var top=wrap.offsetTop;                 // relativo ao .flyer (offsetParent)
+        var avail=footer.offsetTop-top-8;       // folga de 8px acima do rodapé
+        if(avail>120){
+          wrap.style.maxHeight=avail+'px';
+          wrap.style.overflowY='auto';
         }
       }catch(e){}
     }
     renderTables();
 
     // ----- toggle behaviour -----
-    function tagFor(key){
-      return (rowIndex[key]&&rowIndex[key].tag)||null;
-    }
-    function applyRow(row, off){
-      const tag=tagFor(row.dataset.key);
-      row.classList.toggle('off', off);
-      const isCustom=!!(rowIndex[row.dataset.key]&&rowIndex[row.dataset.key].isCustom);
-      row.querySelector('.c2').innerHTML=`${off?xic:chk}<span class="st">${off?'Indisponível':'Disponível'}</span>${tag?`<span class="tag${off?' tag-off':''}">★ ${tag}</span>`:''}${isCustom?_custEditMarkup():''}`;
-      row.setAttribute('aria-label', `${row.querySelector('.c1').textContent}: ${off?'Indisponível':'Disponível'}. Toque para alternar.`);
-      _bindCustControls(row);
-    }
     function toggle(row){
       const key=row.dataset.key;
+      const info=rowIndex[key];
+      // Janela fixa forçada por uma flexível sobreposta não pode ser alternada
+      // aqui — o estado vem da flexível. Orienta o admin.
+      if(info&&info.forced&&key.indexOf('cust:')!==0){
+        _showSyncStatus('🔒 Indisponível por uma janela flexível sobreposta — edite ou remova a janela flexível',true);
+        return;
+      }
       const off=!row.classList.contains('off');
       overrides[key]=off; saveOverrides(overrides);
-      applyRow(row, off);
+      // Alternar uma flexível muda o conjunto de noites bloqueadas, afetando as
+      // janelas sobrepostas; re-renderiza para propagar de forma consistente.
+      _forcedNights=null;
+      renderTables();
     }
 
     // ----- edit toolbar -----
@@ -984,6 +1163,8 @@
       editBtn.classList.toggle('on', on);
       hint.style.display = on ? 'flex' : 'none';
       resetBtn.style.display = on ? 'inline-flex' : 'none';
+      // A edição acontece nas tabelas; ao editar, volta para a aba Janelas.
+      if(on) setView(false);
       _refreshEditControls();
     }
     editBtn.addEventListener('click', ()=> setEditing(!document.body.classList.contains('editing')));
@@ -1001,11 +1182,17 @@
       if(wasEditing) setEditing(false);
       const toolbar=document.getElementById('toolbar');
       toolbar.style.visibility='hidden';
+      // Durante a captura, solta o scroll da lista de janelas para o pôster
+      // sair sem barra de rolagem (o .flyer recorta o excesso em 1536px).
+      const wrap=document.getElementById('tablesWrap');
+      const prevMax=wrap?wrap.style.maxHeight:'', prevOv=wrap?wrap.style.overflowY:'';
+      if(wrap){wrap.style.maxHeight='none';wrap.style.overflowY='visible';}
       try{
         await (document.fonts && document.fonts.ready);
         return await window.htmlToImage.toPng(document.querySelector('.flyer'),{pixelRatio:2,width:1024,height:1536,backgroundColor:'#f8efe0'});
       }finally{
         toolbar.style.visibility='';
+        if(wrap){wrap.style.maxHeight=prevMax;wrap.style.overflowY=prevOv;}
         if(wasEditing) setEditing(true);
       }
     }
@@ -1067,6 +1254,11 @@
       fit();
       window.addEventListener('resize', fit);
       window.addEventListener('orientationchange', ()=>setTimeout(fit,150));
+      // Recalcula a área rolável das janelas quando o layout estabiliza
+      // (fontes/imagens) e a cada redimensionamento.
+      window.addEventListener('resize', _fitTablesScroll);
+      if(document.fonts&&document.fonts.ready)document.fonts.ready.then(_fitTablesScroll);
+      setTimeout(_fitTablesScroll,300);
     })();
 
 
@@ -1167,7 +1359,6 @@
       if(idx===currentPeriodIdx){closePeriodModal();return;}
       if(document.body.classList.contains('editing'))setEditing(false);
       currentPeriodIdx=idx;
-      try{localStorage.setItem(STORE_PERIOD,idx);}catch(e){}
       segQui=PERIODS[idx].segQui;
       quiDom=PERIODS[idx].quiDom;
       sexDom=PERIODS[idx].sexDom;
@@ -1298,6 +1489,18 @@
         fimEl.value=_isoDay(_addDays(new Date(this.value+'T00:00:00'),n));
       }
     });
+    // ----- alternância Tabela / Calendário -----
+    function setView(cal){
+      document.body.classList.toggle('calview', cal);
+      var tt=document.getElementById('tabTables'), tc=document.getElementById('tabCalendar');
+      tt.classList.toggle('active', !cal); tt.setAttribute('aria-selected', String(!cal));
+      tc.classList.toggle('active', cal); tc.setAttribute('aria-selected', String(cal));
+      // a legenda Disponível/Indisponível é específica das janelas
+      var lg=document.querySelector('#tablesWrap .legend'); if(lg)lg.style.display=cal?'none':'';
+    }
+    document.getElementById('tabTables').addEventListener('click',function(){setView(false);});
+    document.getElementById('tabCalendar').addEventListener('click',function(){setView(true);});
+
     // Sincroniza controles de edição no primeiro render.
     _refreshEditControls();
   }
