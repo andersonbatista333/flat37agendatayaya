@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda Tayayá — Praia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<style>/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/Poppins-500-devanagari.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/Poppins-500-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/Poppins-500-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/Poppins-600-devanagari.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/Poppins-600-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/Poppins-600-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/Poppins-400-devanagari.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/Poppins-400-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/Poppins-400-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/Poppins-500-devanagari-1.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/Poppins-500-latin-ext-1.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/Poppins-500-latin-1.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/Poppins-600-devanagari-1.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/Poppins-600-latin-ext-1.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/Poppins-600-latin-1.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/Poppins-700-devanagari.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/Poppins-700-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/Poppins-700-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("assets/Poppins-800-devanagari.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("assets/Poppins-800-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("assets/Poppins-800-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+  /* ===== Period selector modal ===== */
+  #periodModal{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;}
+  #periodModal.open{display:flex;}
+  .pmodal-card{background:#fff;border-radius:20px;padding:22px 18px;width:320px;max-width:100%;box-shadow:0 24px 56px rgba(0,0,0,.28);}
+  .pmodal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+  .pmodal-title{font-family:'Poppins',sans-serif;font-size:15.5px;font-weight:700;color:#0e7c9b;}
+  .pmodal-close{background:none;border:none;font-size:26px;cursor:pointer;color:#bbb;line-height:1;padding:0 4px;font-family:sans-serif;transition:color .12s;}
+  .pmodal-close:hover{color:#555;}
+  .popt{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #dde8ed;background:#fff;cursor:pointer;text-align:left;transition:background .15s,border-color .15s;margin-bottom:8px;font-family:'Poppins',sans-serif;}
+  .popt:last-child{margin-bottom:0;}
+  .popt:hover{background:#eef8fc;border-color:#7dd3e8;}
+  .popt.active{background:linear-gradient(100deg,#23a3c4,#0e7c9b);border-color:transparent;}
+  .popt-inner{flex:1 1 auto;}
+  .popt-label{font-size:13px;font-weight:600;color:#1a4a56;line-height:1.3;}
+  .popt-dates{font-size:11px;color:#6a9aaa;margin-top:2px;line-height:1.4;}
+  .popt.active .popt-label,.popt.active .popt-dates{color:#fff;}
+  .popt-check{width:18px;height:18px;flex-shrink:0;color:#fff;}
+  /* ----- modal de janela flexível ----- */
+  #winModal{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:110;display:none;align-items:center;justify-content:center;padding:20px;}
+  #winModal.open{display:flex;}
+  .wfield{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-family:'Poppins',sans-serif;}
+  .wfield label{font-size:12px;font-weight:600;color:#1a4a56;letter-spacing:.3px;}
+  .wfield input,.wfield select{font-family:'Poppins',sans-serif;font-size:14px;padding:10px 12px;border:1.5px solid #dde8ed;border-radius:11px;color:#12333c;background:#fff;width:100%;}
+  .wfield input:focus,.wfield select:focus{outline:none;border-color:#23a3c4;}
+  .wcheck{display:flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-size:13px;color:#1a4a56;cursor:pointer;margin-bottom:10px;}
+  .wcheck input{width:17px;height:17px;}
+  .werror{color:#e05252;font-size:12px;font-family:'Poppins',sans-serif;min-height:16px;margin-bottom:6px;}
+  .wactions{display:flex;gap:10px;justify-content:flex-end;}
+  .wactions .tbtn{flex:0 0 auto;}
+  /* ----- controles de edição das janelas custom (só no modo edição) ----- */
+  .cust-ctl{display:none;gap:4px;margin-left:6px;}
+  body.editing .row[data-key^="cust:"] .cust-ctl{display:inline-flex;}
+  .cust-ctl button{background:rgba(255,255,255,.85);border:1px solid rgba(150,135,110,.35);border-radius:7px;cursor:pointer;font-size:13px;line-height:1;padding:3px 6px;transition:background .12s;}
+  .cust-ctl button:hover{background:#fff;}
+  .row[data-key^="cust:"] .c1::before{content:'✦ ';color:#23a3c4;font-size:12px;}
+</style>
+<script src="assets/html-to-image.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --ink:#1f5666;          /* deep teal text */
+    --ink-soft:#5a8794;     /* muted */
+    --aqua:#23a3c4;         /* primary */
+    --aqua-deep:#0e7c9b;
+    --teal:#2bb39a;         /* available */
+    --mint:#f6ecda;
+    --mint-line:#ecdbc2;
+    --sky1:#dff3fa;
+    --sky2:#a9e0ec;
+    --water1:#6fcbdc;
+    --water2:#2ea7c6;
+    --sand:#ffe4bc;
+    --sand-deep:#eaa75c;
+    --coral:#ef9a78;
+    --paper:#f8efe0;
+    --card:#fffdf9;
+    --shadow:0 12px 30px rgba(70,45,25,.20);
+    --shadow-sm:0 5px 16px rgba(70,45,25,.16);
+  }
+  html,body{background:#e6d7bd;}
+  body{font-family:'Poppins',sans-serif;display:flex;flex-direction:column;align-items:center;padding-bottom:104px;}
+  /* responsive stage: scales the fixed 1024×1536 canvas to fit phone width */
+  .stage{display:flex;justify-content:center;align-items:flex-start;width:100%;overflow:hidden;}
+  .scaler{width:1024px;transform-origin:top center;}
+  .flyer{
+    position:relative;width:1024px;height:1536px;flex:0 0 auto;overflow:hidden;
+    background:var(--paper);color:var(--ink);
+  }
+  /* faint photo backdrop behind the body */
+  .bodybg{position:absolute;left:0;right:0;top:258px;bottom:142px;z-index:0;overflow:hidden;}
+  .bodybg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;
+    opacity:1;filter:saturate(1.08);}
+  .bodybg .wash{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(249,240,226,.12) 0%,rgba(250,242,228,.20) 50%,rgba(248,239,224,.30) 100%);}
+
+  /* ============ HEADER ============ */
+  .header{position:relative;height:258px;overflow:hidden;}
+  .header .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 44%;display:block;}
+  .header .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,55,72,.60) 0%,rgba(6,55,72,.18) 36%,rgba(6,55,72,.20) 64%,rgba(9,72,92,.55) 100%);}
+  .header .hwave{position:absolute;left:0;bottom:-1px;width:100%;height:34px;z-index:2;display:block;}
+  .header .wm{position:absolute;left:0;right:0;top:46px;text-align:center;z-index:3;}
+  .wm .kicker{
+    font-size:15px;font-weight:600;letter-spacing:6px;color:#eaf7fb;
+    text-transform:uppercase;margin-bottom:4px;text-shadow:0 2px 8px rgba(4,40,55,.5);
+  }
+  .wm h1{
+    font-size:62px;font-weight:800;letter-spacing:.5px;line-height:.95;color:#ffffff;
+    text-shadow:0 3px 16px rgba(4,40,55,.55);
+  }
+  .wm .sub{
+    display:inline-block;margin-top:13px;font-weight:600;font-style:italic;
+    font-size:23px;color:var(--aqua-deep);background:#ffffff;
+    padding:7px 26px;border-radius:999px;box-shadow:0 6px 18px rgba(4,40,55,.25);
+    letter-spacing:.3px;
+  }
+
+  /* chips row under header */
+  .chips{
+    position:absolute;top:202px;left:0;right:0;z-index:4;
+    display:flex;gap:16px;justify-content:center;
+  }
+  .chip{
+    display:flex;align-items:center;gap:11px;background:var(--card);
+    border-radius:18px;padding:12px 20px;box-shadow:var(--shadow);
+    border:1px solid #e4f1f4;
+  }
+  .chip .ic{width:28px;height:28px;flex:0 0 auto;color:var(--aqua);}
+  .chip .tx{line-height:1.05;}
+  .chip .tx b{display:block;font-weight:700;font-size:18px;color:var(--ink);}
+  .chip .tx span{font-size:13px;font-weight:500;color:var(--ink-soft);letter-spacing:.2px;}
+
+  /* ============ BODY ============ */
+  .body{padding:92px 40px 0;position:relative;z-index:1;}
+
+  /* period + legend */
+  .period{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    margin:0 auto 18px;width:max-content;max-width:100%;
+    background:linear-gradient(100deg,var(--aqua) 0%,var(--aqua-deep) 100%);
+    color:#fff;border-radius:999px;padding:14px 34px;box-shadow:0 10px 24px rgba(20,120,150,.28);
+  }
+  .period .ic{width:24px;height:24px;flex:0 0 auto;}
+  .period b{font-weight:500;font-size:15px;letter-spacing:3px;text-transform:uppercase;opacity:.85;}
+  .period .dt{font-weight:700;font-size:21px;letter-spacing:.3px;white-space:nowrap;}
+
+  .legend{display:flex;gap:26px;justify-content:center;align-items:center;width:max-content;max-width:100%;
+    margin:0 auto 24px;background:rgba(255,255,255,.82);padding:9px 22px;border-radius:999px;
+    box-shadow:var(--shadow-sm);}
+  .legend .it{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;color:var(--ink-soft);}
+  .legend .it svg{width:22px;height:22px;}
+
+  /* tables layout */
+  .grid{display:flex;gap:24px;align-items:flex-start;}
+  .col{display:flex;flex-direction:column;gap:24px;}
+  .col.left{flex:0 0 444px;}
+  .col.right{flex:1;}
+
+  .tbl{background:rgba(255,255,255,.73);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(255,255,255,.6);}
+  .tbl .cap{
+    display:flex;align-items:center;gap:12px;
+    background:linear-gradient(100deg,#2ab0cf,#0e7c9b);
+    color:#fff;padding:15px 22px;
+  }
+  .tbl .cap .dot{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .tbl .cap .dot svg{width:17px;height:17px;}
+  .tbl .cap h3{font-size:18px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;}
+  .tbl .colhead{
+    display:flex;padding:9px 22px;font-size:12px;font-weight:700;letter-spacing:1.5px;
+    color:var(--ink-soft);text-transform:uppercase;background:rgba(247,238,222,.62);border-bottom:1px solid rgba(180,160,130,.30);
+  }
+  .tbl .colhead .c1{flex:1;}
+  .tbl .colhead .c2{flex:0 0 150px;}
+  .row{display:flex;align-items:center;padding:0 22px;border-bottom:1px solid rgba(150,135,110,.20);}
+  .row:last-child{border-bottom:none;}
+  .row:nth-child(even){background:rgba(255,255,255,.28);}
+  .row .c1{flex:1;font-weight:600;color:var(--ink);}
+  .row .c2{flex:0 0 150px;display:flex;align-items:center;gap:9px;}
+  .row .c2 .chk{width:23px;height:23px;flex:0 0 auto;}
+  .row .c2 .st{font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.3px;}
+  .row.off{background:rgba(90,80,60,.06);}
+  .row.off .c1{color:#6f8389;}
+  .row.off .c2 .st{color:#7e9298;}
+  .tag-off{color:#8aa0a8 !important;background:#eef3f5 !important;}
+  .tag{
+    margin-left:8px;font-size:10px;font-weight:700;letter-spacing:.4px;color:#bf7a36;
+    background:var(--sand);border-radius:6px;padding:3px 7px;white-space:nowrap;text-transform:uppercase;
+  }
+  /* row sizes */
+  .col.left .row{height:44px;font-size:17px;}
+  .col.left .row .st{font-size:14.5px;}
+  .col.right .row{height:33px;font-size:15px;}
+  .col.right .row .st{font-size:12.5px;}
+  .col.right .colhead .c2,.col.right .row .c2{flex:0 0 128px;}
+  .col.right .tag{font-size:9px;padding:2px 6px;}
+
+  /* ============ FEATURES ============ */
+  .features{
+    background:rgba(247,238,222,.70);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    border:1px solid rgba(255,255,255,.5);
+    border-radius:22px;padding:20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;
+  }
+  .feat{display:flex;align-items:center;gap:13px;}
+  .feat .fi{width:42px;height:42px;flex:0 0 auto;border-radius:13px;background:rgba(255,255,255,.85);
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);}
+  .feat .fi svg{width:24px;height:24px;color:var(--aqua);}
+  .feat .ft{font-weight:600;font-size:15.5px;line-height:1.12;color:var(--ink);}
+
+  /* ============ FOOTER ============ */
+  .footer{position:absolute;left:0;right:0;top:1394px;height:142px;
+    background:linear-gradient(110deg,#0e7c9b,#23a3c4);color:#fff;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:18px;}
+  .footer .wave{position:absolute;top:-1px;left:0;width:100%;height:30px;}
+  .footer .inner{display:flex;align-items:center;justify-content:center;gap:22px;padding:0 40px;}
+  .wapp{width:56px;height:56px;flex:0 0 auto;}
+  .footer .ftxt{line-height:1.12;}
+  .footer .ftxt .ph{font-size:30px;font-weight:800;letter-spacing:.5px;margin-bottom:1px;}
+  .footer .ftxt .big{font-size:20px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;}
+  .footer .ftxt .sm{font-size:14px;font-weight:500;font-style:italic;opacity:.92;margin-top:2px;}
+  .footer .disc{margin-top:10px;text-align:center;font-size:10.5px;letter-spacing:1.5px;opacity:.8;text-transform:uppercase;}
+
+  /* ===== edit toolbar (barra inferior) ===== */
+  .toolbar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:50;
+    display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    padding:9px 12px;border-radius:22px;box-shadow:0 10px 30px rgba(20,80,100,.28);
+    border:1px solid #e0eef1;font-family:'Poppins',sans-serif;flex-wrap:wrap;justify-content:center;max-width:96vw;}
+  .tbtn{font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;cursor:pointer;
+    border:none;border-radius:999px;padding:10px 18px;background:linear-gradient(100deg,#23a3c4,#0e7c9b);
+    color:#fff;box-shadow:0 4px 12px rgba(20,120,150,.28);transition:transform .12s ease,filter .12s ease;white-space:nowrap;}
+  .tbtn:hover{filter:brightness(1.05);} .tbtn:active{transform:scale(.97);}
+  .tbtn.on{background:linear-gradient(100deg,#2bb39a,#159b82);}
+  .tbtn.ghost{background:#fff;color:#0e7c9b;border:1.5px solid #bfe3ea;box-shadow:none;}
+  .tbtn.dl{background:linear-gradient(100deg,#f0a64e,#e07d2f);box-shadow:0 4px 12px rgba(200,120,40,.30);}
+  .tbtn.wa{background:linear-gradient(100deg,#3bce6b,#1fae58);box-shadow:0 4px 12px rgba(30,160,80,.32);}
+  .toolbar .hint{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#3a6c7a;font-weight:500;padding:0 6px;}
+  .toolbar .hint b{color:#0e7c9b;font-weight:700;}
+  .dotpulse{width:9px;height:9px;border-radius:50%;background:#2bb39a;box-shadow:0 0 0 0 rgba(43,179,154,.55);animation:dp 1.6s infinite;}
+  @keyframes dp{0%{box-shadow:0 0 0 0 rgba(43,179,154,.5);}70%{box-shadow:0 0 0 9px rgba(43,179,154,0);}100%{box-shadow:0 0 0 0 rgba(43,179,154,0);}}
+
+  /* clickable rows only while editing */
+  body.editing .row[data-key]{cursor:pointer;}
+  body.editing .row[data-key]:hover{outline:2px solid rgba(35,163,196,.55);outline-offset:-2px;border-radius:8px;background:rgba(255,255,255,.5);}
+  body.editing .row[data-key]::after{content:"⇄";margin-left:auto;font-size:0;}
+  @media print{.toolbar{display:none !important;}}
+  /* compact controls on phones */
+  @media (max-width:560px){
+    .toolbar{gap:7px;padding:8px 9px;bottom:8px;border-radius:18px;}
+    .tbtn{font-size:13px;padding:9px 13px;}
+    .toolbar .hint{font-size:11.5px;width:100%;justify-content:center;order:5;}
+    body{padding-bottom:118px;}
+  }
+</style>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+  
+  <!-- edit toolbar (não aparece na imagem exportada) -->
+  <div class="toolbar" id="toolbar">
+    <button class="tbtn" id="editBtn" style="display:none">✎ Editar disponibilidade</button>
+    <button class="tbtn ghost" id="resetBtn" style="display:none;">↺ Reiniciar</button>
+    <button class="tbtn ghost" id="adminBtn">🔐 Admin</button>
+    <button class="tbtn dl" id="dlBtn" style="display:none">⬇ Baixar imagem</button>
+    <button class="tbtn wa" id="waBtn">💬 Compartilhar no WhatsApp</button>
+    <div class="hint" id="editHint" style="display:none;"><span class="dotpulse"></span>Toque em uma data para alternar <b>Disponível</b> ↔ <b>Indisponível</b></div>
+  </div>
+  <div class="stage">
+    <div class="scaler">
+      <div class="flyer" data-screen-label="Flyer Tayayá">
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+      <img class="photo" src="assets/flat-photo.png" alt="Tayayá Aqua Resort">
+      <div class="scrim"></div>
+      <svg class="hwave" viewBox="0 0 1024 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20 Q170 -6 340 16 T680 16 T1024 18 V34 H0 Z" fill="#f8efe0"></path></svg>
+      <div class="wm">
+        <div class="kicker">Tayayá Aqua Resort</div>
+        <h1>AGENDA TAYAYÁ</h1>
+        <div class="sub">Datas Disponíveis</div>
+      </div>
+    </div>
+
+    <!-- faint resort backdrop behind body -->
+    <div class="bodybg"><img src="assets/backdrop.jpg" alt=""><div class="wash"></div></div>
+
+    <!-- chips -->
+    <div class="chips">
+      <div class="chip">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v9h14v-9"></path><path d="M9 19v-5h6v5"></path></svg>
+        <div class="tx"><b>Chalé de 6 pessoas</b><span>Espaço para toda a família</span></div>
+      </div>
+      <div class="chip">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
+        <div class="tx"><b>Localização aconchegante</b><span>À beira da Represa de Chavantes</span></div>
+      </div>
+    </div>
+
+    <!-- ===== BODY ===== -->
+    <div class="body">
+      <div class="period" id="periodRow" role="button" tabindex="0" title="Alterar período" style="cursor:pointer;user-select:none">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"></rect><path d="M3 9h18M8 2.5v4M16 2.5v4"></path></svg>
+        <div><span style="display:block;font-weight:500;font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:.85;">Período</span></div>
+        <div class="dt" id="periodLabel">08 de Junho a 31 de Julho / 2026</div><svg id="periodChevron" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;flex-shrink:0;margin-left:6px"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+
+      <div class="legend">
+        <div class="it"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#2bb39a"></circle><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Disponível</div>
+        <div class="it"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#e0e9ec"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#9bb3bb" stroke-width="2.4" stroke-linecap="round"></path></svg>Indisponível</div>
+      </div>
+
+      <div class="grid">
+        <div class="col left" id="colLeft">
+          <div class="features">
+            <div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17c2 0 2 1.4 4 1.4S10 17 12 17s2 1.4 4 1.4S18 17 22 17"></path><path d="M2 21c2 0 2 1.4 4 1.4S10 21 12 21"></path><path d="M7 14V5.5A2.5 2.5 0 0 1 12 5"></path><path d="M7 9h4"></path></svg></div><div class="ft">Piscinas<br>e lazer</div></div>
+            <div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-7 4-12 14-13C18 16 13 21 5 21z"></path><path d="M5 21c1.5-5 4-8 8-10"></path></svg></div><div class="ft">Conforto<br>e natureza</div></div>
+            <div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M2.5 20c0-3.3 2.5-5.5 5.5-5.5S13.5 16.7 13.5 20"></path><path d="M14.5 20c0-2.4 1.4-4.3 3.6-4.3 2 0 3.4 1.7 3.4 4"></path></svg></div><div class="ft">Perfeito para<br>famílias e grupos</div></div>
+            <div class="feat"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg></div><div class="ft">Localização<br>aconchegante</div></div>
+          </div>
+        </div>
+        <div class="col right" id="colRight"></div>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+      <svg class="wave" viewBox="0 0 1024 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 18 Q170 -8 340 14 T680 14 T1024 16 V0 H0 Z" fill="#f8efe0"></path></svg>
+      <div class="inner">
+        <svg class="wapp" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff"></circle><path d="M16 6.5c-5.2 0-9.5 4.3-9.5 9.5 0 1.7.5 3.3 1.3 4.7L6.5 25.5l5-1.3c1.3.7 2.9 1.1 4.5 1.1 5.2 0 9.5-4.3 9.5-9.5S21.2 6.5 16 6.5z" fill="#23a3c4"></path><path d="M21 18.4c-.3-.15-1.6-.8-1.85-.9-.25-.1-.43-.14-.6.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.13-.42-2.15-1.33-.8-.71-1.33-1.58-1.49-1.85-.16-.27 0-.42.12-.55.12-.12.27-.32.4-.48.13-.16.18-.27.27-.46.09-.18.04-.34-.02-.48-.07-.14-.6-1.45-.83-1.98-.22-.52-.44-.45-.6-.46h-.52c-.18 0-.46.07-.7.34-.25.27-.95.93-.95 2.26s.97 2.62 1.1 2.8c.14.18 1.9 2.9 4.6 4.06 2.7 1.17 2.7.78 3.2.73.48-.04 1.56-.64 1.78-1.25.22-.62.22-1.14.16-1.25-.07-.11-.25-.18-.52-.32z" fill="#fff"></path></svg>
+        <a href="https://wa.me/5511995593778?text=Ol%C3%A1%2C%20gostaria%20de%20obter%20informa%C3%A7%C3%B5es%20de%20disponibilidade%20do%20Chal%C3%A9%20Flat%2037%20no%20Tayay%C3%A1%20Aqua%20Resort%21" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:block;">
+        <div class="ftxt">
+          <div class="ph">(11) 99559-3778</div>
+          <div class="big">Fale conosco no WhatsApp!</div>
+          <div class="sm">Temos flexibilidade nas datas. Chame no privado.</div>
+        </div>
+        </a>
+      </div>
+      <div class="disc">Valores sujeitos a alteração sem aviso prévio</div>
+    </div>
+  </div>
+    </div>
+  </div>
+
+  <script>
+  // Executa só quando todo o DOM (incl. os modais no fim do body) existe.
+  // No bundle original o loader recriava os scripts após montar o DOM; ao
+  // servir o HTML direto, garantimos a mesma ordem com DOMContentLoaded.
+  (function(){
+  function __boot(){
+    const PERIODS=[
+      /* ── 1: Jun–Jul 2026 ── (Corpus Christi 4/Jun Thu | FESCAFE 2-5/Jul) */
+      {label:'08 de Junho a 31 de Julho / 2026',key:'jun_jul_2026',shortLabel:'Jun – Jul 2026',
+       segQui:[['01 a 04/06',null,false],['04 a 07/06','Corpus Christi',false],
+               ['08 a 11/06'],['11 a 14/06'],['15 a 18/06'],['18 a 21/06'],
+               ['22 a 25/06'],['25 a 28/06'],['29/06 a 02/07'],
+               ['06 a 09/07'],['13 a 16/07'],['20 a 23/07'],['27 a 30/07']],
+       quiDom:[['04 a 07/06','Corpus Christi',false],['11 a 14/06'],['18 a 21/06'],['25 a 28/06'],
+               ['02 a 05/07','FESCAFE',false],['09 a 12/07'],['16 a 19/07'],['23 a 26/07'],['30/07 a 02/08']],
+       sexDom:[['05 a 07/06','Corpus Christi',false],['12 a 14/06'],['19 a 21/06'],['26 a 28/06'],
+               ['03 a 05/07'],['10 a 12/07'],['17 a 19/07'],['24 a 26/07'],['31/07 a 02/08']]
+      },
+      /* ── 2: Ago–Set 2026 ── (Independência 7/Set Seg) */
+      {label:'01 de Agosto a 30 de Setembro / 2026',key:'ago_set_2026',shortLabel:'Ago – Set 2026',
+       segQui:[['03 a 06/08'],['10 a 13/08'],['17 a 20/08'],['24 a 27/08'],
+               ['31/08 a 03/09'],['07 a 10/09','Independência',false],
+               ['14 a 17/09'],['21 a 24/09'],['28/09 a 01/10']],
+       quiDom:[['06 a 09/08'],['13 a 16/08'],['20 a 23/08'],['27 a 30/08'],
+               ['03 a 06/09'],['10 a 13/09'],['17 a 20/09'],['24 a 27/09']],
+       sexDom:[['07 a 09/08'],['14 a 16/08'],['21 a 23/08'],['28 a 30/08'],
+               ['04 a 06/09'],['11 a 13/09'],['18 a 20/09'],['25 a 27/09']]
+      },
+      /* ── 3: Out–Nov 2026 ── (N.Sra.Aparecida 12/Out Seg | Finados 2/Nov Seg |
+                                Proclamação 15/Nov Dom | Consciência Negra 20/Nov Sex) */
+      {label:'01 de Outubro a 30 de Novembro / 2026',key:'out_nov_2026',shortLabel:'Out – Nov 2026',
+       segQui:[['05 a 08/10'],['12 a 15/10','N. Sra. Aparecida',false],['19 a 22/10'],['26 a 29/10'],
+               ['02 a 05/11','Finados',false],['09 a 12/11'],['16 a 19/11'],['23 a 26/11'],
+               ['30/11 a 03/12']],
+       quiDom:[['01 a 04/10'],['08 a 11/10'],['15 a 18/10'],['22 a 25/10'],['29/10 a 01/11'],
+               ['05 a 08/11'],['12 a 15/11','Proclamação da República',false],
+               ['19 a 22/11','Consciência Negra',false],['26 a 29/11']],
+       sexDom:[['02 a 04/10'],['09 a 11/10'],['16 a 18/10'],['23 a 25/10'],['30/10 a 01/11'],
+               ['06 a 08/11'],['13 a 15/11','Proclamação da República',false],
+               ['20 a 22/11','Consciência Negra',false],['27 a 29/11']]
+      },
+      /* ── 4: Dez 2026–Jan 2027 ── (Natal 25/Dez Sex | Ano Novo 1/Jan Sex) */
+      {label:'01 de Dezembro 2026 a 31 de Janeiro / 2027',key:'dez_jan_2027',shortLabel:'Dez 26 – Jan 27',
+       segQui:[['07 a 10/12'],['14 a 17/12'],['21 a 24/12'],['28 a 31/12'],
+               ['04 a 07/01'],['11 a 14/01'],['18 a 21/01'],['25 a 28/01']],
+       quiDom:[['03 a 06/12'],['10 a 13/12'],['17 a 20/12'],
+               ['24 a 27/12','Natal',false],['31/12 a 03/01','Ano Novo',false],
+               ['07 a 10/01'],['14 a 17/01'],['21 a 24/01'],['28 a 31/01']],
+       sexDom:[['04 a 06/12'],['11 a 13/12'],['18 a 20/12'],
+               ['25 a 27/12','Natal',false],['01 a 03/01','Ano Novo',false],
+               ['08 a 10/01'],['15 a 17/01'],['22 a 24/01'],['29 a 31/01']]
+      },
+      /* ── 5: Fev–Mar 2027 ── (Carnaval 8-9/Fev | Sexta-feira Santa 26/Mar Qui-Dom) */
+      {label:'01 de Fevereiro a 31 de Março / 2027',key:'fev_mar_2027',shortLabel:'Fev – Mar 2027',
+       segQui:[['01 a 04/02'],['08 a 11/02','Carnaval',false],['15 a 18/02'],['22 a 25/02'],
+               ['01 a 04/03'],['08 a 11/03'],['15 a 18/03'],['22 a 25/03'],
+               ['29/03 a 01/04']],
+       quiDom:[['04 a 07/02'],['11 a 14/02'],['18 a 21/02'],['25 a 28/02'],
+               ['04 a 07/03'],['11 a 14/03'],['18 a 21/03'],
+               ['25 a 28/03','Semana Santa',false],['01 a 04/04']],
+       sexDom:[['05 a 07/02'],['12 a 14/02'],['19 a 21/02'],['26 a 28/02'],
+               ['05 a 07/03'],['12 a 14/03'],['19 a 21/03'],
+               ['26 a 28/03','Sexta-feira Santa',false],['02 a 04/04']]
+      },
+      /* ── 6: Abr–Mai 2027 ── (Tiradentes 21/Abr Qua | Trabalho 1/Mai Sáb | Corpus Christi 27/Mai Qui) */
+      {label:'01 de Abril a 31 de Maio / 2027',key:'abr_mai_2027',shortLabel:'Abr – Mai 2027',
+       segQui:[['05 a 08/04'],['12 a 15/04'],['19 a 22/04','Tiradentes',false],['26 a 29/04'],
+               ['03 a 06/05'],['10 a 13/05'],['17 a 20/05'],['24 a 27/05','Corpus Christi',false]],
+       quiDom:[['01 a 04/04'],['08 a 11/04'],['15 a 18/04'],['22 a 25/04'],
+               ['29/04 a 02/05','Dia do Trabalho',false],
+               ['06 a 09/05'],['13 a 16/05'],['20 a 23/05'],['27 a 30/05','Corpus Christi',false]],
+       sexDom:[['02 a 04/04'],['09 a 11/04'],['16 a 18/04'],['23 a 25/04'],
+               ['30/04 a 02/05','Dia do Trabalho',false],
+               ['07 a 09/05'],['14 a 16/05'],['21 a 23/05'],['28 a 30/05','Corpus Christi',false]]
+      },
+      /* ── 7: Jun–Jul 2027 ── (sem feriados nacionais) */
+      {label:'01 de Junho a 31 de Julho / 2027',key:'jun_jul_2027',shortLabel:'Jun – Jul 2027',
+       segQui:[['07 a 10/06'],['14 a 17/06'],['21 a 24/06'],['28/06 a 01/07'],
+               ['05 a 08/07'],['12 a 15/07'],['19 a 22/07'],['26 a 29/07']],
+       quiDom:[['03 a 06/06'],['10 a 13/06'],['17 a 20/06'],['24 a 27/06'],
+               ['01 a 04/07'],['08 a 11/07'],['15 a 18/07'],['22 a 25/07'],['29/07 a 01/08']],
+       sexDom:[['04 a 06/06'],['11 a 13/06'],['18 a 20/06'],['25 a 27/06'],
+               ['02 a 04/07'],['09 a 11/07'],['16 a 18/07'],['23 a 25/07'],['30/07 a 01/08']]
+      },
+      /* ── 8: Ago–Set 2027 ── (Independência 7/Set Ter) */
+      {label:'01 de Agosto a 30 de Setembro / 2027',key:'ago_set_2027',shortLabel:'Ago – Set 2027',
+       segQui:[['02 a 05/08'],['09 a 12/08'],['16 a 19/08'],['23 a 26/08'],
+               ['30/08 a 02/09'],['06 a 09/09','Independência',false],
+               ['13 a 16/09'],['20 a 23/09'],['27 a 30/09']],
+       quiDom:[['05 a 08/08'],['12 a 15/08'],['19 a 22/08'],['26 a 29/08'],
+               ['02 a 05/09'],['09 a 12/09'],['16 a 19/09'],['23 a 26/09'],['30/09 a 03/10']],
+       sexDom:[['06 a 08/08'],['13 a 15/08'],['20 a 22/08'],['27 a 29/08'],
+               ['03 a 05/09'],['10 a 12/09'],['17 a 19/09'],['24 a 26/09']]
+      },
+      /* ── 9: Out–Nov 2027 ── (N.Sra.Aparecida 12/Out Ter | Finados 2/Nov Ter |
+                                Proclamação 15/Nov Seg | Consciência Negra 20/Nov Sáb) */
+      {label:'01 de Outubro a 30 de Novembro / 2027',key:'out_nov_2027',shortLabel:'Out – Nov 2027',
+       segQui:[['04 a 07/10'],['11 a 14/10','N. Sra. Aparecida',false],['18 a 21/10'],['25 a 28/10'],
+               ['01 a 04/11','Finados',false],['08 a 11/11'],
+               ['15 a 18/11','Proclamação da República',false],
+               ['22 a 25/11'],['29/11 a 02/12']],
+       quiDom:[['07 a 10/10'],['14 a 17/10'],['21 a 24/10'],['28 a 31/10'],
+               ['04 a 07/11'],['11 a 14/11'],
+               ['18 a 21/11','Consciência Negra',false],['25 a 28/11']],
+       sexDom:[['01 a 03/10'],['08 a 10/10'],['15 a 17/10'],['22 a 24/10'],['29 a 31/10'],
+               ['05 a 07/11'],['12 a 14/11'],
+               ['19 a 21/11','Consciência Negra',false],['26 a 28/11']]
+      },
+      /* ── 10: Dez 2027–Jan 2028 ── (Natal 25/Dez Sáb | Ano Novo 1/Jan Sáb) */
+      {label:'01 de Dezembro 2027 a 31 de Janeiro / 2028',key:'dez_jan_2028',shortLabel:'Dez 27 – Jan 28',
+       segQui:[['06 a 09/12'],['13 a 16/12'],['20 a 23/12'],['27 a 30/12'],
+               ['03 a 06/01'],['10 a 13/01'],['17 a 20/01'],['24 a 27/01'],['31/01 a 03/02']],
+       quiDom:[['02 a 05/12'],['09 a 12/12'],['16 a 19/12'],
+               ['23 a 26/12','Natal',false],['30/12 a 02/01','Ano Novo',false],
+               ['06 a 09/01'],['13 a 16/01'],['20 a 23/01'],['27 a 30/01']],
+       sexDom:[['03 a 05/12'],['10 a 12/12'],['17 a 19/12'],
+               ['24 a 26/12','Natal',false],['31/12 a 02/01','Ano Novo',false],
+               ['07 a 09/01'],['14 a 16/01'],['21 a 23/01'],['28 a 30/01']]
+      },
+      /* ── 11: Fev–Mar 2028 ── (Carnaval 28/Fev-29/Fev Seg-Ter; 2028=ano bissexto) */
+      {label:'01 de Fevereiro a 31 de Março / 2028',key:'fev_mar_2028',shortLabel:'Fev – Mar 2028',
+       segQui:[['07 a 10/02'],['14 a 17/02'],['21 a 24/02'],
+               ['28/02 a 02/03','Carnaval',false],
+               ['06 a 09/03'],['13 a 16/03'],['20 a 23/03'],['27 a 30/03']],
+       quiDom:[['03 a 06/02'],['10 a 13/02'],['17 a 20/02'],['24 a 27/02'],
+               ['02 a 05/03'],['09 a 12/03'],['16 a 19/03'],['23 a 26/03'],['30/03 a 02/04']],
+       sexDom:[['04 a 06/02'],['11 a 13/02'],['18 a 20/02'],['25 a 27/02'],
+               ['03 a 05/03'],['10 a 12/03'],['17 a 19/03'],['24 a 26/03'],['31/03 a 02/04']]
+      }
+    ];
+
+    // ===== Gerador dinâmico de períodos futuros =====
+    // Os 11 períodos acima (Jun/2026 → Mar/2028) são curados à mão e ficam
+    // intactos. Deste ponto em diante os períodos são gerados por código:
+    // recorrências semanais (Seg→Qui 3n, Qui→Dom 3n, Sex→Dom 2n) + feriados
+    // nacionais calculados (Computus para os móveis). Isso remove o limite de
+    // datas — a agenda avança indefinidamente sem edição manual.
+    const _MONTHS_PT=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    const _ABBR=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    const _KEYAB=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+    const _DAYS_IN=[31,28,31,30,31,30,31,31,30,31,30,31];
+    function _isLeap(y){return (y%4===0&&y%100!==0)||y%400===0;}
+    function _daysInMonth(y,m){return m===1&&_isLeap(y)?29:_DAYS_IN[m];}
+    function _easterSunday(y){
+      const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,
+            f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+            h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,
+            l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),
+            mo=Math.floor((h+l-7*mm+114)/31),da=((h+l-7*mm+114)%31)+1;
+      return new Date(y,mo-1,da);
+    }
+    function _addDays(dt,n){const x=new Date(dt);x.setDate(x.getDate()+n);return x;}
+    function _isoDay(dt){return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}
+    const _holidayCache={};
+    function _holidaysFor(y){
+      if(_holidayCache[y])return _holidayCache[y];
+      const e=_easterSunday(y),h={},put=(dt,n)=>{h[_isoDay(dt)]=n;};
+      put(new Date(y,0,1),'Ano Novo');
+      put(_addDays(e,-48),'Carnaval');
+      put(_addDays(e,-47),'Carnaval');
+      put(_addDays(e,-2),'Sexta-feira Santa');
+      put(new Date(y,3,21),'Tiradentes');
+      put(new Date(y,4,1),'Dia do Trabalho');
+      put(_addDays(e,60),'Corpus Christi');
+      put(new Date(y,8,7),'Independência');
+      put(new Date(y,9,12),'N. Sra. Aparecida');
+      put(new Date(y,10,2),'Finados');
+      put(new Date(y,10,15),'Proclamação da República');
+      put(new Date(y,10,20),'Consciência Negra');
+      put(new Date(y,11,25),'Natal');
+      _holidayCache[y]=h;return h;
+    }
+    function _fmtRange(start,end){
+      const d1=String(start.getDate()).padStart(2,'0'),m1=String(start.getMonth()+1).padStart(2,'0');
+      const d2=String(end.getDate()).padStart(2,'0'),m2=String(end.getMonth()+1).padStart(2,'0');
+      return start.getMonth()===end.getMonth()?`${d1} a ${d2}/${m2}`:`${d1}/${m1} a ${d2}/${m2}`;
+    }
+    function _firstDow(from,targetDow){const x=new Date(from);while(x.getDay()!==targetDow)x.setDate(x.getDate()+1);return x;}
+    function _buildColumn(rangeStart,rangeEnd,startDow,nights){
+      const out=[];let cur=_firstDow(rangeStart,startDow);
+      while(cur<rangeEnd){
+        const end=_addDays(cur,nights);
+        let tag=null;
+        for(let d=new Date(cur);d<=end;d.setDate(d.getDate()+1)){
+          const nm=_holidaysFor(d.getFullYear())[_isoDay(d)];
+          if(nm){tag=nm;break;}
+        }
+        const win=[_fmtRange(cur,end)];
+        if(tag){win.push(tag);win.push(false);}
+        out.push(win);
+        cur=_addDays(cur,7);
+      }
+      return out;
+    }
+    function _genPeriod(startY,startMonth){
+      const endMonth=(startMonth+1)%12,endY=startMonth===11?startY+1:startY;
+      const rangeStart=new Date(startY,startMonth,1);
+      const rangeEnd=new Date(endY,endMonth+1,1);
+      const spans=startMonth===11;
+      const key=`${_KEYAB[startMonth]}_${_KEYAB[endMonth]}_${endY}`;
+      const label=spans
+        ? `01 de ${_MONTHS_PT[startMonth]} ${startY} a ${_daysInMonth(endY,endMonth)} de ${_MONTHS_PT[endMonth]} / ${endY}`
+        : `01 de ${_MONTHS_PT[startMonth]} a ${_daysInMonth(endY,endMonth)} de ${_MONTHS_PT[endMonth]} / ${endY}`;
+      const shortLabel=spans
+        ? `${_ABBR[startMonth]} ${String(startY).slice(2)} – ${_ABBR[endMonth]} ${String(endY).slice(2)}`
+        : `${_ABBR[startMonth]} – ${_ABBR[endMonth]} ${endY}`;
+      return {label,key,shortLabel,startY,startMonth,generated:true,
+              segQui:_buildColumn(rangeStart,rangeEnd,1,3),
+              quiDom:_buildColumn(rangeStart,rangeEnd,4,3),
+              sexDom:_buildColumn(rangeStart,rangeEnd,5,2)};
+    }
+    // O último período curado é Fev–Mar 2028 = início [2028, mês 1]. A geração
+    // começa no bimestre seguinte.
+    const _GEN_START=[2028,3];
+    function _bimesterAfter(y,m){let nm=m+2,ny=y;if(nm>11){nm-=12;ny++;}return [ny,nm];}
+    // Garante que PERIODS cubra bimestres até o ano-alvo (inclusive). Idempotente.
+    function _ensurePeriodsThrough(targetYear){
+      let last=PERIODS[PERIODS.length-1];
+      let [y,m]=last.generated?_bimesterAfter(last.startY,last.startMonth):_GEN_START;
+      while(y<=targetYear){
+        PERIODS.push(_genPeriod(y,m));
+        [y,m]=_bimesterAfter(y,m);
+      }
+    }
+    // Horizonte inicial: até 2030 ou +3 anos a partir de hoje, o que for maior.
+    (function(){
+      var _now=new Date();
+      _ensurePeriodsThrough(Math.max(2030,_now.getFullYear()+3));
+    })();
+
+    const STORE_PERIOD='tayaya_flat37_period_v1';
+    // Início [ano, mês 0-based] de cada período. Os 11 curados são mapeados por
+    // key; os gerados já carregam startY/startMonth.
+    const _CURATED_START={
+      jun_jul_2026:[2026,5],ago_set_2026:[2026,7],out_nov_2026:[2026,9],
+      dez_jan_2027:[2026,11],fev_mar_2027:[2027,1],abr_mai_2027:[2027,3],
+      jun_jul_2027:[2027,5],ago_set_2027:[2027,7],out_nov_2027:[2027,9],
+      dez_jan_2028:[2027,11],fev_mar_2028:[2028,1]
+    };
+    function _periodStart(p){
+      if(typeof p.startY==='number')return [p.startY,p.startMonth];
+      return _CURATED_START[p.key]||[2026,5];
+    }
+    function _getDefaultPeriodIdx(){
+      var n=new Date();n.setHours(0,0,0,0);
+      for(var i=0;i<PERIODS.length;i++){
+        var st=_periodStart(PERIODS[i]);
+        var start=new Date(st[0],st[1],1);
+        var end=new Date(st[1]+1>11?st[0]+1:st[0],(st[1]+2)%12,1); // 1º dia após o bimestre
+        end=new Date(end.getTime()-864e5); // último dia do bimestre
+        if(n>=start&&n<=end)return i;
+      }
+      var first=_periodStart(PERIODS[0]);
+      return n<new Date(first[0],first[1],1)?0:PERIODS.length-1;
+    }
+    let currentPeriodIdx=parseInt(localStorage.getItem(STORE_PERIOD)??String(_getDefaultPeriodIdx()),10);
+    if(currentPeriodIdx<0||currentPeriodIdx>=PERIODS.length)currentPeriodIdx=_getDefaultPeriodIdx();
+    let segQui=PERIODS[currentPeriodIdx].segQui;
+    let quiDom=PERIODS[currentPeriodIdx].quiDom;
+    let sexDom=PERIODS[currentPeriodIdx].sexDom;
+    const chk='<svg class="chk" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#2bb39a"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const xic='<svg class="chk" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#dfe7ea"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#9bb3bb" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    function calIcon(){return '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>';}
+    const STORE='tayaya_flat37_v2';
+    function loadOverrides(){
+      try{const all=JSON.parse(localStorage.getItem(STORE))||{};return all[PERIODS[currentPeriodIdx].key]||{};}
+      catch(e){return {};}
+    }
+    function saveOverrides(o){
+      try{
+        const all=JSON.parse(localStorage.getItem(STORE))||{};
+        all[PERIODS[currentPeriodIdx].key]=o;
+        localStorage.setItem(STORE,JSON.stringify(all));
+        _syncToServer(all);
+      }catch(e){}
+    }
+    // ----- janelas flexíveis (custom) -----
+    // Guardadas numa chave reservada __custom__ no mesmo blob, por período.
+    // Retrocompatível: blobs antigos simplesmente não têm __custom__.
+    function loadCustom(){
+      try{const all=JSON.parse(localStorage.getItem(STORE))||{};return (all.__custom__&&all.__custom__[PERIODS[currentPeriodIdx].key])||[];}
+      catch(e){return [];}
+    }
+    function saveCustom(list){
+      try{
+        const all=JSON.parse(localStorage.getItem(STORE))||{};
+        if(!all.__custom__)all.__custom__={};
+        all.__custom__[PERIODS[currentPeriodIdx].key]=list;
+        localStorage.setItem(STORE,JSON.stringify(all));
+        _syncToServer(all);
+      }catch(e){}
+    }
+    function _syncToServer(all){
+      if(!window._nfLive)return;
+      var u=window.netlifyIdentity&&window.netlifyIdentity.currentUser();
+      if(!u)return;
+      u.jwt().then(function(token){
+        fetch('/.netlify/functions/save-availability',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+          body:JSON.stringify(all)
+        })
+        .then(function(r){
+          if(r.ok){
+            _showSyncStatus('✓ Salvo',false);
+          } else {
+            r.text().then(function(t){
+              var msg='Erro ao salvar ('+r.status+')';
+              try{var j=JSON.parse(t);if(j&&j.error)msg=j.error;}catch(e){}
+              console.error('[tayaya] save-availability error',r.status,t);
+              _showSyncStatus('⚠ '+msg,true);
+            });
+          }
+        })
+        .catch(function(e){
+          console.error('[tayaya] sync network error:',e);
+          _showSyncStatus('⚠ Sem conexão',true);
+        });
+      }).catch(function(e){
+        console.error('[tayaya] jwt error:',e);
+        _showSyncStatus('⚠ Sessão expirada — faça login novamente',true);
+      });
+    }
+    var _syncTimer=null;
+    function _showSyncStatus(msg,isErr){
+      var el=document.getElementById('syncStatus');
+      if(!el){
+        el=document.createElement('span');
+        el.id='syncStatus';
+        el.style.cssText='font-size:11px;margin-left:8px;transition:opacity .4s;';
+        var tb=document.getElementById('toolbar');
+        if(tb) tb.appendChild(el);
+      }
+      el.textContent=msg;
+      el.style.color=isErr?'#e57373':'#81c784';
+      el.style.opacity='1';
+      clearTimeout(_syncTimer);
+      _syncTimer=setTimeout(function(){el.style.opacity='0';},3000);
+    }
+    let overrides=loadOverrides();
+    let custom=loadCustom();
+
+    function rowMarkup(key, d, tag, off){
+      return `<div class="row${off?' off':''}" data-key="${key}" role="button" tabindex="0" aria-label="${d}: ${off?'Indisponível':'Disponível'}. Toque para alternar.">
+        <div class="c1">${d}</div>
+        <div class="c2">${off?xic:chk}<span class="st">${off?'Indisponível':'Disponível'}</span>${tag?`<span class="tag${off?' tag-off':''}">★ ${tag}</span>`:''}</div>
+      </div>`;
+    }
+    // Converte o label de uma janela fixa ("08 a 11/06" | "29/06 a 02/07") no
+    // timestamp da data de entrada, para intercalar com as janelas custom na
+    // ordenação. O ano é inferido do bimestre do período (trata virada Dez→Jan).
+    function _labelStartTs(label){
+      const m=label.match(/^(\d{1,2})(?:\/(\d{1,2}))?\s+a\s+\d{1,2}\/(\d{1,2})$/);
+      if(!m)return 0;
+      const day=+m[1], mon=m[2]?+m[2]:+m[3];
+      const st=_periodStart(PERIODS[currentPeriodIdx]);
+      let y=st[0];
+      if((mon-1)<st[1])y++; // mês anterior ao início do bimestre => ano seguinte
+      return new Date(y,mon-1,day).getTime();
+    }
+    // rowIndex: mapa key -> {label, tag, base, isCustom, col} do render atual.
+    // Consultado por tagFor/applyRow/reset — vale para linhas fixas e custom.
+    let rowIndex={};
+    // Monta as linhas de uma coluna (tid), intercalando janelas fixas e custom
+    // por data de entrada. Popula rowIndex.
+    function columnRows(tid, data){
+      const items=[];
+      data.forEach((item,i)=>{
+        const [d,tag,avail]=item;
+        items.push({key:tid+':'+i,label:d,tag:tag||null,base:avail===false,isCustom:false,col:tid,ts:_labelStartTs(d)});
+      });
+      custom.filter(c=>c.col===tid).forEach(c=>{
+        items.push({key:'cust:'+c.id,label:c.label,tag:c.tag||null,base:c.off===true,isCustom:true,col:tid,ts:new Date(c.ini+'T00:00:00').getTime()});
+      });
+      items.sort((a,b)=>a.ts-b.ts);
+      let rows='';
+      items.forEach(it=>{
+        rowIndex[it.key]={label:it.label,tag:it.tag,base:it.base,isCustom:it.isCustom,col:it.col};
+        const off=(it.key in overrides)?overrides[it.key]:it.base;
+        rows+=rowMarkup(it.key,it.label,it.tag,off);
+      });
+      return rows;
+    }
+    function table(title, data, tid){
+      return `<div class="tbl">
+        <div class="cap"><div class="dot">${calIcon()}</div><h3>${title}</h3></div>
+        <div class="colhead"><div class="c1">Período</div><div class="c2">Status</div></div>
+        ${columnRows(tid,data)}
+      </div>`;
+    }
+    function _bindRow(row){
+      row.addEventListener('click',function(){if(document.body.classList.contains('editing'))toggle(row);});
+      row.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&document.body.classList.contains('editing')){e.preventDefault();toggle(row);}});
+    }
+    // Renderização unificada das 3 tabelas (usada na carga, no sync e na troca
+    // de período). Preserva o bloco .features da coluna esquerda.
+    function renderTables(){
+      rowIndex={};
+      const left=document.getElementById('colLeft');
+      const feat=left.querySelector('.features');
+      left.innerHTML='';
+      if(feat)left.appendChild(feat);
+      left.insertAdjacentHTML('afterbegin', table('Segunda a Quinta',segQui,'seg'));
+      document.getElementById('colRight').innerHTML=table('Quinta a Domingo',quiDom,'qui')+table('Sexta a Domingo',sexDom,'sex');
+      document.getElementById('periodLabel').textContent=PERIODS[currentPeriodIdx].label;
+      document.querySelectorAll('.row[data-key]').forEach(_bindRow);
+      _refreshEditControls();
+      _checkOverflow();
+    }
+    // O pôster tem altura fixa (1536px) e recorta o excesso. Se as janelas
+    // (fixas + flexíveis) ultrapassarem o espaço útil, avisa o admin para que
+    // a imagem exportada não perca linhas silenciosamente.
+    function _checkOverflow(){
+      var warn=document.getElementById('overflowWarn');
+      try{
+        var flyer=document.querySelector('.flyer');
+        var body=document.querySelector('.body');
+        if(!flyer||!body){return;}
+        var footer=document.querySelector('.footer');
+        var bodyTop=body.offsetTop;
+        var footTop=footer?footer.offsetTop:1536-142;
+        var avail=footTop-bodyTop;
+        var used=body.scrollHeight;
+        var over=used>avail+2;
+        if(over&&!warn){
+          warn=document.createElement('div');
+          warn.id='overflowWarn';
+          warn.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:120;background:#7c2d12;color:#ffedd5;font:600 13px/1.4 Poppins,sans-serif;padding:9px 16px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:92vw;text-align:center;';
+          document.body.appendChild(warn);
+        }
+        if(over){
+          warn.textContent='⚠ As janelas excedem o espaço do pôster — as últimas linhas serão cortadas na imagem. Remova algumas janelas ou divida entre tabelas.';
+          warn.style.display='block';
+        }else if(warn){
+          warn.style.display='none';
+        }
+      }catch(e){}
+    }
+    renderTables();
+
+    // ----- toggle behaviour -----
+    function tagFor(key){
+      return (rowIndex[key]&&rowIndex[key].tag)||null;
+    }
+    function applyRow(row, off){
+      const tag=tagFor(row.dataset.key);
+      row.classList.toggle('off', off);
+      const isCustom=!!(rowIndex[row.dataset.key]&&rowIndex[row.dataset.key].isCustom);
+      row.querySelector('.c2').innerHTML=`${off?xic:chk}<span class="st">${off?'Indisponível':'Disponível'}</span>${tag?`<span class="tag${off?' tag-off':''}">★ ${tag}</span>`:''}${isCustom?_custEditMarkup():''}`;
+      row.setAttribute('aria-label', `${row.querySelector('.c1').textContent}: ${off?'Indisponível':'Disponível'}. Toque para alternar.`);
+      _bindCustControls(row);
+    }
+    function toggle(row){
+      const key=row.dataset.key;
+      const off=!row.classList.contains('off');
+      overrides[key]=off; saveOverrides(overrides);
+      applyRow(row, off);
+    }
+
+    // ----- edit toolbar -----
+    const editBtn=document.getElementById('editBtn');
+    const resetBtn=document.getElementById('resetBtn');
+    const hint=document.getElementById('editHint');
+    function setEditing(on){
+      document.body.classList.toggle('editing', on);
+      editBtn.textContent = on ? '✓ Concluir edição' : '✎ Editar disponibilidade';
+      editBtn.classList.toggle('on', on);
+      hint.style.display = on ? 'flex' : 'none';
+      resetBtn.style.display = on ? 'inline-flex' : 'none';
+      _refreshEditControls();
+    }
+    editBtn.addEventListener('click', ()=> setEditing(!document.body.classList.contains('editing')));
+    resetBtn.addEventListener('click', ()=>{
+      if(!confirm('Reiniciar este período? Isso remove as janelas flexíveis criadas e desfaz as alterações de disponibilidade.'))return;
+      overrides={}; saveOverrides(overrides);
+      custom=[]; saveCustom(custom);
+      renderTables();
+    });
+
+    // ----- shared PNG generation -----
+    async function genFlyerPng(){
+      if(!window.htmlToImage) throw new Error('lib');
+      const wasEditing=document.body.classList.contains('editing');
+      if(wasEditing) setEditing(false);
+      const toolbar=document.getElementById('toolbar');
+      toolbar.style.visibility='hidden';
+      try{
+        await (document.fonts && document.fonts.ready);
+        return await window.htmlToImage.toPng(document.querySelector('.flyer'),{pixelRatio:2,width:1024,height:1536,backgroundColor:'#f8efe0'});
+      }finally{
+        toolbar.style.visibility='';
+        if(wasEditing) setEditing(true);
+      }
+    }
+    function dataUrlToFile(dataUrl, filename){
+      const arr=dataUrl.split(','), mime=arr[0].match(/:(.*?);/)[1];
+      const bstr=atob(arr[1]); let n=bstr.length; const u8=new Uint8Array(n);
+      while(n--) u8[n]=bstr.charCodeAt(n);
+      return new File([u8], filename, {type:mime});
+    }
+
+    // ----- download as PNG -----
+    const dlBtn=document.getElementById('dlBtn');
+    dlBtn.addEventListener('click', async ()=>{
+      if(!window.htmlToImage){ alert('Não foi possível carregar o gerador de imagem. Verifique sua conexão com a internet e tente novamente.'); return; }
+      const prev=dlBtn.textContent; dlBtn.textContent='⏳ Gerando...'; dlBtn.disabled=true;
+      try{
+        const dataUrl=await genFlyerPng();
+        const a=document.createElement('a');
+        a.download='Agenda-Tayaya-Flat37.png'; a.href=dataUrl; a.click();
+      }catch(err){ console.error(err); alert('Ocorreu um erro ao gerar a imagem. Tente novamente.'); }
+      finally{ dlBtn.textContent=prev; dlBtn.disabled=false; }
+    });
+
+    // ----- share on WhatsApp -----
+    const waBtn=document.getElementById('waBtn');
+    const SHARE_MSG='Confira a agenda de disponibilidade do Chalé Flat 37 no Tayayá Aqua Resort! 🏖️ Reservas pelo WhatsApp (11) 99559-3778.';
+    waBtn.addEventListener('click', async ()=>{
+      if(!window.htmlToImage){ alert('Não foi possível carregar o gerador de imagem. Verifique sua conexão e tente novamente.'); return; }
+      const prev=waBtn.textContent; waBtn.textContent='⏳ Preparando...'; waBtn.disabled=true;
+      try{
+        const dataUrl=await genFlyerPng();
+        const file=dataUrlToFile(dataUrl,'Agenda-Tayaya-Flat37.png');
+        // Mobile: share sheet with the image attached (user picks WhatsApp)
+        if(navigator.canShare && navigator.canShare({files:[file]})){
+          await navigator.share({files:[file], text:SHARE_MSG, title:'Agenda Tayayá — Flat 37'});
+        }else{
+          // Desktop fallback: baixa a imagem + abre o WhatsApp Web com a mensagem
+          const a=document.createElement('a'); a.download='Agenda-Tayaya-Flat37.png'; a.href=dataUrl; a.click();
+          window.open('https://wa.me/?text='+encodeURIComponent(SHARE_MSG),'_blank');
+          setTimeout(()=>alert('A imagem foi baixada. No WhatsApp Web que abriu, escolha o contato e anexe a imagem baixada para enviar com o texto.'), 300);
+        }
+      }catch(err){
+        if(err && err.name==='AbortError'){ /* usuário cancelou */ }
+        else { console.error(err); alert('Não foi possível compartilhar. A imagem pode ter sido baixada para você enviar manualmente.'); }
+      }finally{ waBtn.textContent=prev; waBtn.disabled=false; }
+    });
+
+    // ----- responsive scaling: fit the 1024px canvas to the screen width -----
+    (function(){
+      const scaler=document.querySelector('.scaler');
+      const W=1024, H=1536;
+      function fit(){
+        const avail=document.documentElement.clientWidth;
+        const scale=Math.min(1, avail/W);
+        scaler.style.transform = scale<1 ? 'scale('+scale+')' : 'none';
+        // collapse the empty space left by the transform so the page height matches
+        scaler.style.height = (H*scale)+'px';
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      window.addEventListener('orientationchange', ()=>setTimeout(fit,150));
+    })();
+
+
+    // ===== Auth + Server Sync (Netlify Identity) =====
+    window._nfLive = (location.hostname !== 'localhost' &&
+                      location.hostname !== '127.0.0.1' &&
+                      !location.hostname.startsWith('192.168.'));
+
+    // On localhost: always show the edit button (no auth needed)
+    if (!window._nfLive) {
+      var _eb = document.getElementById('editBtn');
+      if (_eb) _eb.style.display = '';
+      var _db = document.getElementById('dlBtn');
+      if (_db) _db.style.display = '';
+    }
+
+    function _updateAuthUI() {
+      var u = window.netlifyIdentity && window.netlifyIdentity.currentUser();
+      var adminBtn = document.getElementById('adminBtn');
+      var editBtn  = document.getElementById('editBtn');
+      var resetBtn = document.getElementById('resetBtn');
+      if (!adminBtn) return;
+      if (u) {
+        var nm = (u.user_metadata && u.user_metadata.full_name)
+                   ? u.user_metadata.full_name.split(' ')[0]
+                   : u.email.split('@')[0];
+        adminBtn.textContent = '✓ ' + nm;
+        adminBtn.title = 'Sair da conta admin';
+        adminBtn.classList.add('on');
+        if (editBtn) editBtn.style.display = '';
+        if (resetBtn) resetBtn.style.display = 'none'; // controlled by setEditing
+        var _dl=document.getElementById('dlBtn');if(_dl)_dl.style.display='';
+      } else {
+        adminBtn.textContent = '🔐 Admin';
+        adminBtn.title = 'Login de administrador';
+        adminBtn.classList.remove('on');
+        if (editBtn) editBtn.style.display = 'none';
+        var _dl=document.getElementById('dlBtn');if(_dl)_dl.style.display='none';
+        if (document.body.classList.contains('editing')) setEditing(false);
+      }
+    }
+
+    (function _initIdentity() {
+      if (!window.netlifyIdentity) return;
+      window.netlifyIdentity.on('init',   _updateAuthUI);
+      window.netlifyIdentity.on('login',  function() { try{window.netlifyIdentity.close();}catch(e){} if(location.hash)history.replaceState(null,'',location.pathname+location.search); _updateAuthUI(); _syncFromServer(); });
+      window.netlifyIdentity.on('logout', _updateAuthUI);
+      window.netlifyIdentity.init();
+    })();
+
+    document.getElementById('adminBtn').addEventListener('click', function() {
+      if (!window.netlifyIdentity) {
+        alert('Netlify Identity não está disponível neste ambiente.');
+        return;
+      }
+      var u = window.netlifyIdentity.currentUser();
+      if (u) { window.netlifyIdentity.logout(); }
+      else    { window.netlifyIdentity.open('login'); }
+    });
+
+    function _syncFromServer(){
+      if(!window._nfLive)return;
+      fetch('/.netlify/functions/get-availability')
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(serverData) {
+          if (!serverData || Object.keys(serverData).length === 0) return;
+          try { localStorage.setItem(STORE, JSON.stringify(serverData)); } catch(e) {}
+          overrides = loadOverrides();
+          custom = loadCustom();
+          renderTables();
+        })
+        .catch(function(e) { console.warn('[tayaya] server fetch failed:', e); });
+    }
+    _syncFromServer();
+
+    // ===== Period selector =====
+    function openPeriodModal(){
+      const modal=document.getElementById('periodModal');
+      const opts=document.getElementById('periodOptions');
+      opts.innerHTML='';
+      PERIODS.forEach(function(p,i){
+        const btn=document.createElement('button');
+        btn.className='popt'+(i===currentPeriodIdx?' active':'');
+        const chkSvg=i===currentPeriodIdx
+          ?'<svg class="popt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>'
+          :'';
+        btn.innerHTML='<div class="popt-inner"><div class="popt-label">'+p.shortLabel+'</div>'
+          +'<div class="popt-dates">'+p.label+'</div></div>'+chkSvg;
+        btn.addEventListener('click',function(){switchPeriod(i);});
+        opts.appendChild(btn);
+      });
+      modal.classList.add('open');
+    }
+    function closePeriodModal(){
+      document.getElementById('periodModal').classList.remove('open');
+    }
+    function switchPeriod(idx){
+      if(idx===currentPeriodIdx){closePeriodModal();return;}
+      if(document.body.classList.contains('editing'))setEditing(false);
+      currentPeriodIdx=idx;
+      try{localStorage.setItem(STORE_PERIOD,idx);}catch(e){}
+      segQui=PERIODS[idx].segQui;
+      quiDom=PERIODS[idx].quiDom;
+      sexDom=PERIODS[idx].sexDom;
+      META={'seg':{data:segQui},'qui':{data:quiDom},'sex':{data:sexDom}};
+      overrides=loadOverrides();
+      custom=loadCustom();
+      renderTables();
+      closePeriodModal();
+    }
+    const periodRow=document.getElementById('periodRow');
+    periodRow.addEventListener('click',openPeriodModal);
+    periodRow.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openPeriodModal();}});
+    document.getElementById('periodModalClose').addEventListener('click',closePeriodModal);
+    document.getElementById('periodModal').addEventListener('click',function(e){if(e.target===e.currentTarget)closePeriodModal();});
+
+    // ===== Janelas flexíveis: CRUD =====
+    // Ícones ✎ / 🗑 anexados às linhas custom (só visíveis no modo edição via CSS).
+    function _custEditMarkup(){
+      return '<span class="cust-ctl">'
+        +'<button type="button" class="cust-edit" title="Editar janela" aria-label="Editar janela">✎</button>'
+        +'<button type="button" class="cust-del" title="Excluir janela" aria-label="Excluir janela">🗑</button>'
+        +'</span>';
+    }
+    function _custIdOf(row){
+      const k=row.dataset.key||''; return k.startsWith('cust:')?k.slice(5):null;
+    }
+    function _bindCustControls(row){
+      const id=_custIdOf(row); if(!id)return;
+      const eb=row.querySelector('.cust-edit'), db=row.querySelector('.cust-del');
+      if(eb)eb.addEventListener('click',function(e){e.stopPropagation();openWindowModal(id);});
+      if(db)db.addEventListener('click',function(e){e.stopPropagation();deleteWindow(id);});
+    }
+    // Mostra/oculta os controles de edição conforme o modo edição e reata handlers.
+    function _refreshEditControls(){
+      document.querySelectorAll('.row[data-key^="cust:"]').forEach(function(row){
+        if(!row.querySelector('.cust-ctl')){
+          const c2=row.querySelector('.c2');
+          if(c2){c2.insertAdjacentHTML('beforeend',_custEditMarkup());_bindCustControls(row);}
+        }
+      });
+      // botão "+ Adicionar janela" só aparece em modo edição
+      var add=document.getElementById('addWinBtn');
+      if(add)add.style.display=document.body.classList.contains('editing')?'inline-flex':'none';
+    }
+    function deleteWindow(id){
+      const w=custom.find(c=>c.id===id);
+      if(w&&!confirm('Excluir a janela "'+w.label+'"?'))return;
+      custom=custom.filter(c=>c.id!==id);
+      // remove também qualquer override pendente dessa janela
+      delete overrides['cust:'+id];
+      saveCustom(custom); saveOverrides(overrides);
+      renderTables();
+    }
+
+    // ----- modal de criação/edição de janela -----
+    function _uid(){
+      return 'w'+Date.now().toString(36)+Math.floor(performance.now()*1000%1e6).toString(36);
+    }
+    function _isoToBR(iso){const p=iso.split('-');return p[2]+'/'+p[1];}
+    // Gera o label no estilo existente a partir de duas datas ISO (yyyy-mm-dd).
+    function _customLabel(ini,fim){
+      const a=new Date(ini+'T00:00:00'), b=new Date(fim+'T00:00:00');
+      return _fmtRange(a,b);
+    }
+    function _nights(ini,fim){
+      return Math.round((new Date(fim+'T00:00:00')-new Date(ini+'T00:00:00'))/864e5);
+    }
+    let _editingWinId=null;
+    function openWindowModal(id){
+      _editingWinId=id||null;
+      const modal=document.getElementById('winModal');
+      const w=id?custom.find(c=>c.id===id):null;
+      document.getElementById('winModalTitle').textContent=id?'Editar janela':'Nova janela flexível';
+      const st=_periodStart(PERIODS[currentPeriodIdx]);
+      const defIni=w?w.ini:_isoDay(new Date(st[0],st[1],1));
+      document.getElementById('winIni').value=defIni;
+      document.getElementById('winFim').value=w?w.fim:defIni;
+      document.getElementById('winCol').value=w?w.col:'seg';
+      document.getElementById('winTag').value=w?(w.tag||''):'';
+      document.getElementById('winOff').checked=w?w.off===true:false;
+      document.getElementById('winError').textContent='';
+      modal.classList.add('open');
+      setTimeout(function(){document.getElementById('winIni').focus();},50);
+    }
+    function closeWindowModal(){document.getElementById('winModal').classList.remove('open');_editingWinId=null;}
+    function saveWindow(){
+      const ini=document.getElementById('winIni').value;
+      const fim=document.getElementById('winFim').value;
+      const col=document.getElementById('winCol').value;
+      const tag=document.getElementById('winTag').value.trim();
+      const off=document.getElementById('winOff').checked;
+      const err=document.getElementById('winError');
+      if(!ini||!fim){err.textContent='Preencha as datas de entrada e saída.';return;}
+      if(_nights(ini,fim)<1){err.textContent='A saída deve ser após a entrada.';return;}
+      const label=_customLabel(ini,fim);
+      if(_editingWinId){
+        const w=custom.find(c=>c.id===_editingWinId);
+        if(w){w.ini=ini;w.fim=fim;w.col=col;w.tag=tag||null;w.off=off;w.label=label;}
+      }else{
+        custom.push({id:_uid(),col:col,ini:ini,fim:fim,tag:tag||null,off:off,label:label});
+      }
+      saveCustom(custom);
+      renderTables();
+      closeWindowModal();
+    }
+
+    // ----- botão "+ Adicionar janela" na toolbar -----
+    (function(){
+      var tb=document.getElementById('toolbar');
+      if(!tb||document.getElementById('addWinBtn'))return;
+      var b=document.createElement('button');
+      b.id='addWinBtn'; b.className='tbtn'; b.type='button';
+      b.textContent='＋ Adicionar janela'; b.style.display='none';
+      b.addEventListener('click',function(){openWindowModal(null);});
+      var ref=document.getElementById('resetBtn');
+      tb.insertBefore(b, ref?ref.nextSibling:null);
+    })();
+    document.getElementById('winModalClose').addEventListener('click',closeWindowModal);
+    document.getElementById('winModal').addEventListener('click',function(e){if(e.target===e.currentTarget)closeWindowModal();});
+    document.getElementById('winSave').addEventListener('click',saveWindow);
+    document.getElementById('winCancel').addEventListener('click',closeWindowModal);
+    // Ao alterar a entrada, sugere a saída seguindo o padrão da coluna escolhida.
+    document.getElementById('winIni').addEventListener('change',function(){
+      var fimEl=document.getElementById('winFim');
+      if(!fimEl.value||fimEl.value<this.value){
+        var col=document.getElementById('winCol').value;
+        var n=col==='sex'?2:3;
+        fimEl.value=_isoDay(_addDays(new Date(this.value+'T00:00:00'),n));
+      }
+    });
+    // Sincroniza controles de edição no primeiro render.
+    _refreshEditControls();
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',__boot);}
+  else{__boot();}
+  })();
+  </script>
+  <style id="__om-edit-overrides"></style>
+
+
+
+<!-- Period selector modal -->
+<div id="periodModal">
+  <div class="pmodal-card">
+    <div class="pmodal-head">
+      <span class="pmodal-title">Selecionar Período</span>
+      <button class="pmodal-close" id="periodModalClose" aria-label="Fechar">&#215;</button>
+    </div>
+    <div id="periodOptions"></div>
+  </div>
+</div>
+
+<!-- Window (janela flexível) create/edit modal -->
+<div id="winModal">
+  <div class="pmodal-card">
+    <div class="pmodal-head">
+      <span class="pmodal-title" id="winModalTitle">Nova janela flexível</span>
+      <button class="pmodal-close" id="winModalClose" aria-label="Fechar">&#215;</button>
+    </div>
+    <div class="wfield">
+      <label for="winIni">Entrada</label>
+      <input type="date" id="winIni">
+    </div>
+    <div class="wfield">
+      <label for="winFim">Saída</label>
+      <input type="date" id="winFim">
+    </div>
+    <div class="wfield">
+      <label for="winCol">Tabela</label>
+      <select id="winCol">
+        <option value="seg">Segunda a Quinta</option>
+        <option value="qui">Quinta a Domingo</option>
+        <option value="sex">Sexta a Domingo</option>
+      </select>
+    </div>
+    <div class="wfield">
+      <label for="winTag">Marcação (opcional)</label>
+      <input type="text" id="winTag" placeholder="Ex.: Feriado, Réveillon…" maxlength="30">
+    </div>
+    <label class="wcheck"><input type="checkbox" id="winOff"> Marcar como indisponível</label>
+    <div id="winError" class="werror" role="alert"></div>
+    <div class="wactions">
+      <button type="button" class="tbtn ghost" id="winCancel">Cancelar</button>
+      <button type="button" class="tbtn dl" id="winSave">Salvar janela</button>
+    </div>
+  </div>
+</div>
+</body></html>
